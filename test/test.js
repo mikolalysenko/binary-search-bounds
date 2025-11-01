@@ -4,6 +4,14 @@ var tape = require("tape")
 var bounds = require("../search-bounds.js")
 var guard = require("guarded-array")
 
+tape("fix-eaf53587cd2c", function (t) {
+  var words = ['at', 'bat', 'bird', 'cat', 'con', 'faceless', 'xen', 'zen']
+  var lu = bounds.eq
+
+  t.equals(lu(words, 'faceless'), words.indexOf('faceless'))
+  t.end()
+})
+
 tape("greaterThanEquals", function(t) {
 
   var lb = bounds.ge
